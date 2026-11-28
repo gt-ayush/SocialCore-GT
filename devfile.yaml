@@ -1,0 +1,27 @@
+schemaVersion: 2.3.0
+metadata:
+  name: socialcore-gt
+components:
+  - name: gradle
+    container:
+      image: gradle:9.8.2-jdk25
+      memoryRequest: 2Gi
+      memoryLimit: 4Gi
+      mountSources: true
+      sourceMapping: /projects
+commands:
+  - id: build
+    exec:
+      component: gradle
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: gradle clean build
+      group:
+        kind: build
+        isDefault: true
+  - id: test
+    exec:
+      component: gradle
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: gradle test
+      group:
+        kind: test
